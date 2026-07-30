@@ -2,6 +2,9 @@ import javax.swing.*;
 import javax.swing.border.Border;
 import javax.swing.table.JTableHeader;
 import java.awt.*;
+import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 
 // shared dark theme so all pop up windows match the dock bar
 public class UITheme {
@@ -131,5 +134,42 @@ public class UITheme {
     // method that returns a thin padding border in the panel color
     public static Border padding(int top, int left, int bottom, int right) {
         return BorderFactory.createEmptyBorder(top, left, bottom, right);
+    }
+
+    // ----- app icon -----
+    // sizes we look for inside the jar; windows picks the closest one for the
+    // taskbar button and alt-tab, so supplying several avoids blurry scaling
+    private static final int[] ICON_SIZES = { 16, 32, 48, 64, 128, 256 };
+    private static List<Image> appIcons = null;
+
+    // method to put the app icon on a window, ignored if no icon is bundled.
+    // child dialogs inherit the icon from their owner, so only top level
+    // frames need to call this
+    public static void applyIcon(Window window) {
+        if (appIcons == null) {
+            appIcons = loadIcons();
+        }
+        if (!appIcons.isEmpty()) {
+            window.setIconImages(appIcons);
+        }
+    }
+
+    // helper that pulls whatever icon sizes were bundled under /icons/
+    private static List<Image> loadIcons() {
+        List<Image> images = new ArrayList<>();
+        for (int size : ICON_SIZES) {
+            URL url = UITheme.class.getResource("/icons/icon-" + size + ".png");
+            if (url != null) {
+                images.add(new ImageIcon(url).getImage());
+            }
+        }
+        // fall back to a single unsized icon.png if no numbered sizes exist
+        if (images.isEmpty()) {
+            URL single = UITheme.class.getResource("/icons/icon.png");
+            if (single != null) {
+                images.add(new ImageIcon(single).getImage());
+            }
+        }
+        return images;
     }
 }

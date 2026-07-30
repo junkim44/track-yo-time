@@ -63,6 +63,7 @@ public class track_yo_time_GUI extends JFrame {
         setUndecorated(true);
         setAlwaysOnTop(true);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
+        UITheme.applyIcon(this);
 
         buildUI();
         pack();

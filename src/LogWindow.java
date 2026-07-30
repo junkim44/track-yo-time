@@ -32,6 +32,7 @@ public class LogWindow extends JFrame {
         setLocationRelativeTo(null);
         // dispose closes only this window, not the whole app
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        UITheme.applyIcon(this);
 
         buildUI();
         initListeners();
